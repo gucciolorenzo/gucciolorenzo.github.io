@@ -137,7 +137,7 @@ body {
     margin-top: 14px;
 }
 
-/* Su desktop: logo più piccolo e velo leggero, la foto si vede dietro */
+/* Su desktop: logo più piccolo e sfumatura bianca corta */
 @media (min-width: 768px) {
     .hero {
         padding-top: 36px;
@@ -149,9 +149,14 @@ body {
     }
 
     .hero::before {
-        height: 45%;
-        /* 60% = opacità del velo: più basso, più trasparente */
-        background: linear-gradient(to bottom, color-mix(in srgb, var(--bg-light) 60%, transparent), transparent);
+        height: 36%;          /* Più basso = la sfumatura finisce prima */
+        /* Bianco pieno in cima, poi svanisce in modo graduale */
+        background: linear-gradient(to bottom,
+            #fff 0%,
+            rgba(255,255,255,0.86) 25%,
+            rgba(255,255,255,0.5) 55%,
+            rgba(255,255,255,0.16) 80%,
+            rgba(255,255,255,0) 100%);
     }
 }
 
