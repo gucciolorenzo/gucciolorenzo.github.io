@@ -56,7 +56,11 @@
     top: 11px;
     right: 20px;
     z-index: 1000;
-    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.fixed-brand:hover {
+    opacity: 0.7;
 }
 
 .fixed-brand img {
