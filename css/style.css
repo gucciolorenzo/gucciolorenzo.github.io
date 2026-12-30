@@ -4,18 +4,16 @@
    ========================================= */
 :root {
     /* --- COLORI --- */
-    --main-gold: #D4AF37;       /* Oro Principale */
-    --gold-dark: #b5932a;       /* Oro Scuro (Hover) */
-    --text-dark: #333333;       /* Nero Morbido (Testi) */
-    --bg-light:  #f9f9f9;       /* Sfondo chiaro sezioni */
+    --ink:       #0b0b0b;       /* Nero del logo (Titoli, Icone, Bottoni) */
+    --ink-soft:  #3a3936;       /* Nero attenuato (Hover) */
+    --text-dark: #33322f;       /* Nero Morbido (Testi) */
+    --text-soft: #6a6861;       /* Grigio caldo (Testi secondari) */
+    --bg-light:  #faf9f4;       /* Carta del logo (Sfondi, Testi su nero) */
+    --line-soft: #e4e1d7;       /* Linee sottili */
     
     /* --- FONT --- */
-    /* Font elegante per Titoli, Brand e Prezzi */
-    --font-serif: 'Times New Roman', Times, serif;
-    
-    /* Font pulito per testi lunghi e descrizioni */
-    --font-sans: sans-serif;
-    --font-titolo: "Corinthia", cursive;
+    /* Un solo font pulito: la scrittura a mano resta solo nel logo */
+    --font-sans: "Jost", "Century Gothic", sans-serif;
 }
 
 /* RESET */
@@ -33,7 +31,7 @@
     width: 100%;
     height: 60px;
     
-    background-color: color-mix(in srgb, var(--bg-light) 55%, transparent);
+    background-color: color-mix(in srgb, var(--bg-light) 80%, transparent);
     
     /* Effetto vetro smerigliato (Molto elegante) */
     backdrop-filter: blur(8px);
@@ -41,8 +39,8 @@
     
     z-index: 900; /* IMPORTANTE: Sta sotto ai bottoni (1000) ma sopra al contenuto */
     
-    /* Opzionale: una riga sottilissima dorata per chiudere la barra */
-    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    /* Una riga sottilissima per chiudere la barra */
+    border-bottom: 1px solid var(--line-soft);
 }
 
 /* Se su desktop i bottoni sono più in basso, alziamo la barra */
@@ -52,36 +50,37 @@
     }
 }
 
-/* --- SCRITTA FISSA (WATERMARK) - MOBILE FIRST --- */
+/* --- LOGO FISSO IN ALTO A DESTRA --- */
 .fixed-brand {
     position: fixed;
-    top: 21px;
-    right: 20px;          /* Spaziatura Mobile */
-    
+    top: 11px;
+    right: 20px;
     z-index: 1000;
-    
-    font-family: var(--font-titolo);
-    color: var(--main-gold);
-    font-size: 1.4rem;    /* Dimensione Mobile (più piccola) */
-    letter-spacing: 1px;
-    font-weight: 400;
-    
-    text-shadow: 0 1px 3px rgba(0,0,0,0.1);
     pointer-events: none;
+}
+
+.fixed-brand img {
+    display: block;
+    height: 40px;
+    width: auto;
 }
 
 /* Adattamento per Desktop (Schermi > 768px) */
 @media (min-width: 768px) {
     .fixed-brand {
-        font-size: 1.1rem; /* Si ingrandisce su schermi grandi */
-        top: 25px;
+        top: 12px;
         right: 25px;
+    }
+
+    .fixed-brand img {
+        height: 46px;
     }
 }
 
 body {
     font-family: var(--font-sans); /* Default: Sans-serif */
     color: var(--text-dark);
+    background-color: var(--bg-light);
 }
 
 /* HERO SECTION */
@@ -89,7 +88,7 @@ body {
     height: 100dvh;
     width: 100%; 
     position:relative;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.05), rgba(0,0,0,0.9)), 
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 45%, rgba(0,0,0,0.75)), 
                 url('../assets/home-bg-mobile.jpg');
     background-size: cover;
     background-position: center;
@@ -102,26 +101,19 @@ body {
     padding-top: 50px; 
     padding-bottom: 120px; 
     
-    color: var(--main-gold);
-    font-family: var(--font-titolo);
-    font-weight: 400;
-    font-style: normal;
+    color: var(--ink);
     text-align: center;
 }
 
-/* 2. Creiamo il livello fantasma con la sfumatura */
+/* 2. La carta del logo sfuma nella foto */
 .hero::before {
     content: '';          /* Obbligatorio per farlo apparire */
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%;
-    height: 150px;        /* Altezza della sfumatura */
-    
-    /* LA MAGIA: Sfumatura dal BLU (#3a7bd5) al trasparente */
-    /* Modifica #3a7bd5 se hai usato un altro codice nel meta tag HTML */
-    background: linear-gradient(to bottom, #2969bf 0%, transparent 100%);
-    
+    height: 55%;          /* Altezza della sfumatura */
+    background: linear-gradient(to bottom, var(--bg-light) 45%, transparent 100%);
     z-index: 1;           /* Sta sopra la foto di sfondo */
     pointer-events: none; /* Non blocca i click */
 }
@@ -133,22 +125,48 @@ body {
     z-index: 2;
 }
 
-.hero h1 {
-    font-size: 4.5rem; 
-    line-height: 1;
-    margin-bottom: 7px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    text-transform: none;
+.hero h1 img {
+    display: block;
+    width: min(76vw, 440px, 42dvh);
+    height: auto;
+    margin: 0 auto;
 }
 
 .hero p {
-    font-family: var(--font-serif);
-    font-size: 1.3rem;
-    margin-top: 10px;
-    margin-bottom: 0; 
-    font-weight: 300;
-    font-style: italic;
+    font-size: 1.15rem;
+    margin-top: 14px;
+}
+
+/* Su desktop: carta più alta dietro al motto, bottone sotto la borsa */
+@media (min-width: 768px) {
+    .hero {
+        padding-bottom: 50px;
+    }
+
+    .hero::before {
+        background: linear-gradient(to bottom, var(--bg-light) 60%, transparent 100%);
+    }
+}
+
+/* Telefono in orizzontale */
+@media (max-height: 500px) {
+    .hero {
+        padding-top: 15px;
+        padding-bottom: 25px;
+    }
+}
+
+/* Bottone chiaro sulla parte scura della foto */
+.hero .btn {
+    background-color: var(--bg-light);
+    border-color: var(--bg-light);
+    color: var(--ink);
+}
+
+.hero .btn:hover {
+    background-color: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg-light);
 }
 
 /* BOTTONE TRASPARENTE */
@@ -166,21 +184,20 @@ body {
 }
 
 .btn:hover {
-    background-color: rgba(212, 175, 55, 0.1); 
+    background-color: rgba(11, 11, 11, 0.06); 
 }
 
 /* --- FOOTER --- */
 .site-footer {
-    background-color: #000000;
+    background-color: var(--ink);
     padding: 20px 20px;
     text-align: center;
-    border-top: 1px solid var(--main-gold);
     margin-top: auto;
 }
 
 .site-footer p {
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
-    color: var(--main-gold);
+    font-family: var(--font-sans);
+    color: var(--bg-light);
     font-size: 0.8rem;
     letter-spacing: 1px;
     margin-bottom: 10px;
@@ -188,9 +205,9 @@ body {
 
 .footer-legal {
     font-size: 0.7rem;
-    color: var(--main-gold);
+    color: var(--bg-light);
     opacity: 0.7;
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
+    font-family: var(--font-sans);
 }
 
 .footer-legal a {
@@ -222,18 +239,18 @@ body {
 }
 
 .section-title h2 {
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
+    font-family: var(--font-sans);
     font-size: 2rem;
     font-weight: 300;
     letter-spacing: 2px;
     margin-bottom: 15px;
-    color: var(--main-gold);
+    color: var(--ink);
 }
 
 .section-title .line {
     width: 60px;
     height: 2px;
-    background-color: var(--main-gold);
+    background-color: var(--ink);
     margin: 0 auto;
 }
 
@@ -264,17 +281,17 @@ body {
 }
 
 .product-card h3 {
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
+    font-family: var(--font-sans);
     font-size: 0.95rem;
     font-weight: 400;
     margin-bottom: 5px;
-    color: #000;
+    color: var(--ink);
 }
 
 .product-card p {
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
-    font-size: 0.6rem;
-    color: var(--main-gold);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--ink);
 }
 
 /* Rimuove decorazioni dai link dentro le card */
@@ -294,14 +311,14 @@ body {
     top: 20px;
     left: 25px;
     font-size: 20px;
-    color: var(--main-gold);
+    color: var(--ink);
     cursor: pointer;
     z-index: 100;
     transition: color 0.3s;
 }
 
 .menu-icon:hover {
-    color: var(--main-gold);
+    color: var(--ink);
 }
 
 .sidebar {
@@ -311,7 +328,7 @@ body {
     z-index: 2000;
     top: 0;
     left: -250px;
-    background-color: rgba(0, 0, 0, 0.75);
+    background-color: rgba(11, 11, 11, 0.92);
     overflow-x: hidden;
     transition: 0.4s;
     box-shadow: 2px 0 5px rgba(0,0,0,0.3);
@@ -327,8 +344,8 @@ body {
 }
 
 .sidebar h2 {
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
-    color: var(--main-gold);
+    font-family: var(--font-sans);
+    color: var(--bg-light);
     font-size: 1.5rem;
     margin-bottom: 10px;
     letter-spacing: 2px;
@@ -337,7 +354,7 @@ body {
 .sidebar .line {
     width: 40px;
     height: 2px;
-    background-color: var(--main-gold);
+    background-color: var(--bg-light);
     margin: 0 auto 30px auto;
 }
 
@@ -346,9 +363,9 @@ body {
     text-decoration: underline;
     text-decoration-thickness: 1px;
     font-size: 1rem;
-    color: var(--main-gold);
+    color: var(--bg-light);
     display: block;
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
+    font-family: var(--font-sans);
     transition: 0.3s;
 }
 
@@ -358,7 +375,7 @@ body {
     right: 0px;
     font-size: 36px;
     margin-left: 0px;
-    color: var(--main-gold);
+    color: var(--bg-light);
     text-decoration: none;
 }
 
@@ -370,7 +387,7 @@ body {
     width: 25px;
     height: 25px;
     
-    color: var(--main-gold);
+    color: var(--ink);
     
     z-index: 1000;
     transition: transform 0.3s ease, opacity 0.3s;
@@ -403,7 +420,7 @@ body {
 
 .product-breadcrumb {
     font-size: 0.8rem;
-    color: #666;
+    color: var(--text-soft);
     letter-spacing: 1px;
     margin-bottom: 15px;
     text-transform: uppercase;
@@ -411,24 +428,24 @@ body {
 }
 
 .gucci-title {
-    font-family: var(--font-serif); /* USO VARIABILE FONT */
+    font-family: var(--font-sans);
     font-size: 2.2rem;
-    color: #111;
+    color: var(--ink);
     margin-bottom: 15px;
     font-weight: normal;
 }
 
 .gucci-price {
-    font-family: var(--font-serif); /* Opzionale, spesso i prezzi sono belli serif */
+    font-family: var(--font-sans);
     font-size: 1.8rem;
-    color: var(--main-gold);
+    color: var(--ink);
     margin-bottom: 25px;
 }
 
 .gucci-description {
-    font-family: var(--font-sans); /* USO VARIABILE FONT */
+    font-family: var(--font-sans);
     line-height: 1.6;
-    color: #444;
+    color: var(--text-dark);
     margin-bottom: 30px;
 }
 
@@ -437,8 +454,8 @@ body {
     display: block;
     width: 100%;
     text-align: center;
-    background-color: var(--main-gold);
-    color: white;
+    background-color: var(--ink);
+    color: var(--bg-light);
     border: none;
     padding: 15px;
     font-size: 1rem;
@@ -450,31 +467,31 @@ body {
 }
 
 .btn-gucci-buy:hover {
-    background-color: var(--gold-dark);
-    color: white;
+    background-color: var(--ink-soft);
+    color: var(--bg-light);
 }
 
 .shipping-info {
     font-size: 0.8rem;
-    color: #777;
+    color: var(--text-soft);
     text-align: center;
     margin-bottom: 40px;
 }
 
 /* --- ACCORDION --- */
 .gucci-accordion {
-    border-top: 1px solid #eee;
+    border-top: 1px solid var(--line-soft);
 }
 
 .gucci-accordion details {
-    border-bottom: 1px solid #eee;
+    border-bottom: 1px solid var(--line-soft);
     padding: 20px 0;
 }
 
 .gucci-accordion summary {
-    font-family: var(--font-sans); /* USO VARIABILE FONT */
-    font-weight: bold;
-    color: #333;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    color: var(--text-dark);
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -489,7 +506,7 @@ body {
 .gucci-accordion summary::after {
     content: '›';
     font-size: 1.5rem;
-    color: var(--main-gold);
+    color: var(--ink);
     transition: transform 0.3s;
 }
 
@@ -499,8 +516,8 @@ body {
 
 .accordion-content {
     padding-top: 15px;
-    font-family: var(--font-sans); /* USO VARIABILE FONT */
-    color: #555;
+    font-family: var(--font-sans);
+    color: var(--text-dark);
     line-height: 1.6;
     font-size: 0.95rem;
 }
