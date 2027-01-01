@@ -425,7 +425,14 @@ body {
     color: var(--bg-light);
     display: block;
     font-family: var(--font-sans);
-    transition: 0.3s;
+    transition: transform 0.3s ease, opacity 0.3s;
+    opacity: 0.9;
+}
+
+/* Stesso effetto della casetta (.home-icon), anche sulla X */
+.sidebar a:hover {
+    transform: scale(1.1);
+    opacity: 1;
 }
 
 .sidebar .closebtn {
