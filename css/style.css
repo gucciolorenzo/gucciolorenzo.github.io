@@ -190,10 +190,42 @@ body {
     color: var(--ink);
 }
 
-.hero .btn:hover {
-    background-color: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg-light);
+/* Linea sotto il testo: parte dal centro e si allarga ai due lati */
+.hero .btn {
+    position: relative;
+    transition: box-shadow 0.3s ease;
+}
+
+.hero .btn::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 1px);    /* Chiusa: larghezza zero, al centro del testo */
+    right: calc(50% + 1px);
+    bottom: 12px;
+    height: 1px;
+    background-color: currentColor;
+    /* Si animano i bordi e non "transform", che durante il movimento
+       sfocava la linea facendola sembrare più spessa */
+    transition: left 0.3s ease, right 0.3s ease;
+}
+
+@media (hover: hover) {
+    .hero .btn:hover {
+        background-color: var(--bg-light);
+        /* Più scura di quella delle borse, perché qui lo sfondo è scuro */
+        box-shadow: 0 8px 24px 4px rgba(0,0,0,0.9);
+    }
+
+    .hero .btn:hover::after {
+        left: 40px;       /* Come il padding laterale del bottone */
+        right: 42px;      /* +2px: lo spazio dopo l'ultima lettera */
+    }
+}
+
+/* Stessa linea per chi naviga da tastiera */
+.hero .btn:focus-visible::after {
+    left: 40px;
+    right: 42px;
 }
 
 /* BOTTONE TRASPARENTE */
@@ -321,16 +353,10 @@ body {
     color: var(--ink);
 }
 
-/* --- HOVER SULLE BORSE ---
+/* --- HOVER SULLE BORSE (solo nella collezione, dove sono cliccabili) ---
    La foto si ingrandisce piano dentro la sua cornice.
    Solo con il mouse: sui telefoni l'effetto resterebbe bloccato dopo il tocco. */
-.product-gallery {
-    overflow: hidden;
-}
-
-.main-product-image,
 .product-card img {
-    display: block;
     transition: transform 0.6s ease;
 }
 
@@ -340,7 +366,6 @@ body {
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .product-gallery:hover .main-product-image,
     .product-card:hover img {
         transform: scale(1.06);   /* 1.06 = ingrandimento del 6% */
     }
@@ -370,11 +395,14 @@ body {
     color: var(--ink);
     cursor: pointer;
     z-index: 100;
-    transition: color 0.3s;
+    transition: transform 0.3s ease, opacity 0.3s;
+    opacity: 0.9;
 }
 
+/* Stesso effetto della casetta (.home-icon) */
 .menu-icon:hover {
-    color: var(--ink);
+    transform: scale(1.1);
+    opacity: 1;
 }
 
 .sidebar {
@@ -422,7 +450,14 @@ body {
     color: var(--bg-light);
     display: block;
     font-family: var(--font-sans);
-    transition: 0.3s;
+    transition: transform 0.3s ease, opacity 0.3s;
+    opacity: 0.9;
+}
+
+/* Stesso effetto della casetta (.home-icon), anche sulla X */
+.sidebar a:hover {
+    transform: scale(1.1);
+    opacity: 1;
 }
 
 .sidebar .closebtn {
