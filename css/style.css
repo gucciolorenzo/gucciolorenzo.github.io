@@ -53,8 +53,11 @@
 /* --- LOGO FISSO IN ALTO A DESTRA --- */
 .fixed-brand {
     position: fixed;
-    top: 11px;
+    top: 0;
     right: 20px;
+    height: 60px;         /* Come la barra: il logo resta sempre a metà */
+    display: flex;
+    align-items: center;
     z-index: 1000;
     transition: transform 0.3s ease, opacity 0.3s;
     opacity: 0.9;
@@ -75,7 +78,7 @@
 /* Adattamento per Desktop (Schermi > 768px) */
 @media (min-width: 768px) {
     .fixed-brand {
-        top: 12px;
+        height: 70px;
         right: 25px;
     }
 
