@@ -56,11 +56,14 @@
     top: 11px;
     right: 20px;
     z-index: 1000;
-    transition: opacity 0.3s;
+    transition: transform 0.3s ease, opacity 0.3s;
+    opacity: 0.9;
 }
 
+/* Stesso effetto della casetta (.home-icon) */
 .fixed-brand:hover {
-    opacity: 0.7;
+    transform: scale(1.1);
+    opacity: 1;
 }
 
 .fixed-brand img {
