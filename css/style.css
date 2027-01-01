@@ -190,10 +190,40 @@ body {
     color: var(--ink);
 }
 
-.hero .btn:hover {
-    background-color: var(--ink);
-    border-color: var(--ink);
-    color: var(--bg-light);
+/* Linea sotto il testo: parte dal centro e si allarga ai due lati */
+.hero .btn {
+    position: relative;
+    transition: box-shadow 0.3s ease;
+}
+
+.hero .btn::after {
+    content: '';
+    position: absolute;
+    left: 40px;           /* Come il padding laterale del bottone */
+    right: 42px;          /* +2px: lo spazio dopo l'ultima lettera */
+    bottom: 12px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.3s ease;
+}
+
+@media (hover: hover) {
+    .hero .btn:hover {
+        background-color: var(--bg-light);
+        /* Più scura di quella delle borse, perché qui lo sfondo è scuro */
+        box-shadow: 0 8px 24px 4px rgba(0,0,0,0.9);
+    }
+
+    .hero .btn:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+/* Stessa linea per chi naviga da tastiera */
+.hero .btn:focus-visible::after {
+    transform: scaleX(1);
 }
 
 /* BOTTONE TRASPARENTE */
