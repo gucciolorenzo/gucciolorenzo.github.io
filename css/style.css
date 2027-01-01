@@ -370,11 +370,14 @@ body {
     color: var(--ink);
     cursor: pointer;
     z-index: 100;
-    transition: color 0.3s;
+    transition: transform 0.3s ease, opacity 0.3s;
+    opacity: 0.9;
 }
 
+/* Stesso effetto della casetta (.home-icon) */
 .menu-icon:hover {
-    color: var(--ink);
+    transform: scale(1.1);
+    opacity: 1;
 }
 
 .sidebar {
