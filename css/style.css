@@ -553,13 +553,47 @@ body {
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 10px;
-    transition: background-color 0.3s;
+    transition: box-shadow 0.3s ease;
     /* Eredita sans dal body o forzalo qui */
 }
 
+/* Stesso hover di "Scopri la collezione", a colori invertiti:
+   la linea bianca parte dal centro del testo e si allarga ai due lati */
+.btn-gucci-buy span {
+    position: relative;
+}
+
+.btn-gucci-buy span::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 1px);
+    right: calc(50% + 1px);
+    bottom: -3px;
+    height: 1px;
+    background-color: #fff;
+    transition: left 0.3s ease, right 0.3s ease;
+}
+
 .btn-gucci-buy:hover {
-    background-color: var(--ink-soft);
-    color: var(--bg-light);
+    background-color: var(--ink);
+}
+
+@media (hover: hover) {
+    .btn-gucci-buy:hover {
+        /* Stessa ombra, ma più leggera perché qui lo sfondo è chiaro */
+        box-shadow: 0 8px 24px 4px rgba(0,0,0,0.3);
+    }
+
+    .btn-gucci-buy:hover span::after {
+        left: 0;
+        right: 1px;       /* Lo spazio dopo l'ultima lettera */
+    }
+}
+
+/* Stessa linea per chi naviga da tastiera */
+.btn-gucci-buy:focus-visible span::after {
+    left: 0;
+    right: 1px;
 }
 
 .shipping-info {
